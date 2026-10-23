@@ -1,0 +1,23 @@
+Question 1: Suppose you write a constructor that builds a DVD from its title, and then another constructor that builds a DVD from its category. Does Java allow this? Why?
+Java does not allow this because both constructors have the same signature, which is of the form DigitalVideoDisc(String).
+
+Question 2: Compare the varargs version with the array version. Which one do you prefer in this case and why?
+Under the hood, Java compiles varargs into an array (DigitalVideoDisc[]). In this case, I much prefer the varargs version for its convenience.
+- Array version: requires the caller to explicitly instantiate an array every time multiple discs are passed:
+	cart.addDigitalVideoDisc(new DigitalVideoDisc[] {dvd1, dvd2, dvd3});
+- Varargs version: allows passing elements directly as a comma-separated list without creating an 	array manually:
+ 	cart.addDigitalVideoDisc(dvd1, dvd2, dvd3);
+	Additionally, the varargs version is much more flexible as it naturally handles the 
+	2-parameter case.
+
+Question 3: Is Java a pass-by-value or pass-by-reference language?
+Java is strictly a pass-by-value programming language. When an object reference is passed to a method, Java does not pass the actual reference variable or the underlying object. Instead, it creates a copy of the memory address (the reference value) and passes that copy into the method.
+
+Question 4: After the call swap(jungleDVD, cinderellaDVD), why do the titles of these two objects stay the same?
+Inside the swap method, the parameters object1 and object2 are local variables that receive copies of the memory addresses pointing to jungleDVD and cinderellaDVD.
+Swapping object1 and object2 only swaps these local copies within the stack frame of the swap method. It does not modify the original reference variables in the main method, nor does it mutate the state of the objects in heap memory. Once swap finishes executing, those local variables disappear, leaving jungleDVD and cinderellaDVD completely unchanged.
+
+Question 5: After the call changeTitle(jungleDVD, cinderellaDVD.getTitle()), why is the title of jungleDVD changed?
+Inside changeTitle, the local parameter dvd holds a copy of the reference pointing to the same jungleDVD object in the heap.
+When dvd.setTitle(title) is called, it dereferences that memory address and directly modifies the internal state (title property) of the original heap object.
+The subsequent line, dvd = new DigitalVideoDisc(oldTitle), reassigns the local parameter variable dvd to point to a new object. However, this reassignment only changes where the local variable dvd points inside the method; it does not undo the mutation already made to the original object referenced by jungleDVD in main.
