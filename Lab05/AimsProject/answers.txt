@@ -1,0 +1,57 @@
+Task 14 - Aggregation check
+Aggregate classes (wholes) and their parts:
+- Cart         has a list of Media        (ArrayList<Media> itemsOrdered)
+- Store        has a list of Media        (ArrayList<Media> itemsInStore)
+- CompactDisc  has a list of Track        (ArrayList<Track> tracks)
+- Book         has a list of authors      (ArrayList<String> authors)
+
+In each class the list is created where the field is declared
+(e.g. new ArrayList<Media>()), so the parts are initialized every time an
+object is constructed, whichever constructor is used. No constructor can
+leave a list null.
+
+Constructor chaining (parent and child):
+- Media(title, category, cost) -> Media(title)
+- Book, Disc call super(...) into Media
+- DigitalVideoDisc and CompactDisc call super(...) into Disc
+- Each class's longer constructors call this(...) on its shorter ones,
+  so initialization code is written once.
+
+Task 15
+If the passing object is not an instance of Media, what happens?
+Answer: If we cast (Media) obj without checking, Java throws a ClassCastException at runtime. The instanceof check prevents that by returning false first. The same check also covers null, because null instanceof X is always false. That's why the equals() method should start with instanceof.
+
+Task 16
+Question: What are the advantages of polymorphism?
+    - Code depends on the general type (Media, Playable), so we can add new subclasses without changing existing code (extensibility and the open/closed principle).
+    - One collection or method handles many types (ArrayList<Media>, Cart.addMedia(Media)), which removes repeated per-type code and if/else chains.
+    - Easier maintenance and testing: each class owns its behavior, and callers stay simple.
+
+Question: How is inheritance useful to achieve polymorphism in Java?
+    - Inheritance creates the is-a relationship (CompactDisc is a Media), which lets a subclass object be used where the superclass type is expected (upcasting).
+    - Method overriding lets each subclass redefine an inherited method, and the JVM chooses the version at runtime.
+    - Without a shared superclass (or interface) there is no common type to program against.
+
+Question: What are the differences between polymorphism and inheritance in Java?
+    - Inheritance is a structural mechanism: a class reuses and extends fields and methods of another, fixed at compile time. Its purpose is code reuse and a type hierarchy.
+    - Polymorphism is behavioral: the same call behaves differently depending on the object's actual type, mostly resolved at runtime. Its purpose is flexibility.
+    - Inheritance is one way to get polymorphism, not the only one. Interfaces (Playable) give polymorphism with no inheritance of implementation, and overloading is compile-time polymorphism that doesn't need inheritance.
+    - Inheritance without overriding gives reuse but not polymorphic behavior.
+
+Task 17
+Question: What class should implement the Comparable interface?
+Media, the common superclass, should. Every item in the cart is a Media, so declaring public abstract class Media implements Comparable<Media> makes all of them sortable with Collections.sort(list).
+
+Question: In those classes, how should you implement the compareTo() method to reflect the ordering that we want?
+It compares by title first, then by decreasing cost, using the same logic as MediaComparatorByTitleCost. It returns a negative number, zero, or a positive number when this is before, equal to, or after the other object. For example:
+    public int compareTo(Media other) {
+        int byTitle = this.getTitle().compareToIgnoreCase(other.getTitle());
+        if (byTitle != 0) return byTitle;
+        return Float.compare(other.getCost(), this.getCost());
+    }
+
+Question: Can we have two ordering rules of the item (by title then cost and by cost then title) if we use this Comparable interface approach? 
+No, we can't. compareTo() defines one natural ordering for a class, and a class has only one compareTo() method. To offer title-then-cost and cost-then-title, we still need Comparator objects, which can be passed in as needed. That is why the Comparator approach is the more flexible one here.
+
+Question: Suppose the DVDs have a different ordering rule from the other media types, that is by title, then decreasing length, then cost. How would you modify your code to allow this? 
+With Comparable, we would override compareTo() in DigitalVideoDisc. If the other object is also a DigitalVideoDisc, compare title, then length (descending), then cost. Otherwise, call super.compareTo(other). The weakness is that mixed lists (DVDs and books) can end up with inconsistent, non-transitive comparisons, which breaks the compareTo() contract and can make sorting behave unpredictably. With Comparator, nothing in Media changes: we write a third comparator class (e.g. DvdComparatorByTitleLengthCost) and pass it to Collections.sort when sorting DVDs only, which is cleaner.
