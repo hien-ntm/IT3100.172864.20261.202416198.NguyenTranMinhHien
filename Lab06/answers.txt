@@ -1,0 +1,22 @@
+1.3 Comparison of Swing and AWT
+
+a. Top-level containers
+- AWT uses Frame (package java.awt). Components are added directly to it.
+- Swing uses JFrame (package javax.swing), a subclass of Frame. Components are held in its content pane (getContentPane()). Since Java 5, JFrame.add() also forwards to the content pane.
+- Closing: Frame needs a WindowListener. JFrame only needs setDefaultCloseOperation().
+
+b. Component class names
+- Swing names usually add the prefix "J" to the AWT names:
+  Frame -> JFrame, Label -> JLabel, TextField -> JTextField, Button -> JButton, Panel -> JPanel.
+- AWT components are heavyweight (each relies on a native OS component). Most Swing components are lightweight (drawn by Java itself).
+
+c. Event handling
+- Both use the same delegation event model from java.awt.event. In both programs, an inner class implements ActionListener, is registered with addActionListener(), and handles Enter in actionPerformed().
+- Swing also adds some event types of its own in javax.swing.event.
+
+d. Appearance (observed on Windows)
+- Labels: plain font in AWT, bold font in Swing (default Metal look and feel).
+- Background: white in AWT, light gray in Swing.
+- Output field: the text sits at the top in AWT but is vertically centered in Swing.
+- Title bars look the same, since the OS draws them for both.
+- AWT's appearance depends on the platform. Swing looks consistent across platforms by default and its look and feel can be changed.
