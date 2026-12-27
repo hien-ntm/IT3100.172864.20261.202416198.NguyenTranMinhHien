@@ -1,5 +1,4 @@
 package hust.soict.computerscience.aims.media;
-
 import hust.soict.computerscience.aims.exception.PlayerException;
 import java.util.Objects;
 
@@ -19,7 +18,7 @@ public class Track implements Playable {
     }
 
     public String getTitle() { return title; }
-    public int getLength()   { return length; }
+    public int getLength() { return length; }
 
     @Override
     public String toString() {

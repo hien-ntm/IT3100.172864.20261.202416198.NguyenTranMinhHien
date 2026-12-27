@@ -1,4 +1,5 @@
 package hust.soict.computerscience.aims;
+
 import hust.soict.computerscience.aims.cart.Cart;
 import hust.soict.computerscience.aims.media.Book;
 import hust.soict.computerscience.aims.media.CompactDisc;
@@ -304,7 +305,7 @@ public class Aims {
         while (true) {
             try {
                 int n = Integer.parseInt(scanner.nextLine().trim());
-                if (n >= min && n <= max) {
+                if (min <= n && n <= max) {
                     return n;
                 }
             } catch (NumberFormatException e) {

@@ -60,8 +60,7 @@ public abstract class AddItemToStoreScreen extends JFrame {
         try {
             media = createMedia();
         } catch (IllegalArgumentException e) {
-            JOptionPane.showMessageDialog(this, "Cannot add the item: " + e.getMessage(),
-                    "Invalid input", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Cannot add the item: " + e.getMessage(), "Invalid input", JOptionPane.ERROR_MESSAGE);
             return;
         }
         String message = store.addMedia(media) ? "Added to the store." : "An item with this title is already in the store.";

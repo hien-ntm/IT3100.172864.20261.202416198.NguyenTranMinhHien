@@ -49,8 +49,7 @@ public class MediaStore extends JPanel {
         try {
             info = ((Playable) media).getPlayInfo();
         } catch (PlayerException e) {
-            JOptionPane.showMessageDialog(this, e.getMessage(),
-                    "Cannot play " + media.getTitle(), JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Cannot play " + media.getTitle(), JOptionPane.ERROR_MESSAGE);
             return;
         }
         JTextArea text = new JTextArea(info);

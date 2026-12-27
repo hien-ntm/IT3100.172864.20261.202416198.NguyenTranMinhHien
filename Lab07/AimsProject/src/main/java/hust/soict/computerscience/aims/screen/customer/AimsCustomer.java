@@ -19,8 +19,7 @@ public class AimsCustomer extends Application {
 
     @Override
     public void start(Stage primaryStage) throws Exception {
-        final String STORE_FXML_FILE_PATH =
-                "/hust/soict/computerscience/aims/screen/customer/view/Store.fxml";
+        final String STORE_FXML_FILE_PATH = "/hust/soict/computerscience/aims/screen/customer/view/Store.fxml";
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(STORE_FXML_FILE_PATH));
         fxmlLoader.setController(new ViewStoreController(store, cart));
         Parent root = fxmlLoader.load();

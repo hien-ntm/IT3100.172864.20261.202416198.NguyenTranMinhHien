@@ -1,4 +1,5 @@
 package hust.soict.computerscience.aims.cart;
+
 import hust.soict.computerscience.aims.exception.LimitExceededException;
 import hust.soict.computerscience.aims.media.DigitalVideoDisc;
 import hust.soict.computerscience.aims.media.Media;
@@ -8,7 +9,6 @@ import java.util.Collections;
 
 public class Cart {
     public static final int MAX_NUMBERS_ORDERED = 20;
-
     private ObservableList<Media> itemsOrdered = FXCollections.observableArrayList();
 
     public boolean addMedia(Media media) throws LimitExceededException {
@@ -17,8 +17,10 @@ public class Cart {
             return false;
         }
         if (itemsOrdered.size() >= MAX_NUMBERS_ORDERED) {
-            throw new LimitExceededException("ERROR: The cart is full (limit: " + MAX_NUMBERS_ORDERED
-                    + " items), so \"" + media.getTitle() + "\" cannot be added.");
+            throw new LimitExceededException(
+                "ERROR: The cart is full (limit: " + MAX_NUMBERS_ORDERED + " items), " + 
+                "so \"" + media.getTitle() + "\" cannot be added."
+            );
         }
         if (itemsOrdered.contains(media)) {
             System.out.println("\"" + media.getTitle() + "\" is already in the cart.");
@@ -36,9 +38,7 @@ public class Cart {
 
     public void addMedia(Media... mediaList) throws LimitExceededException {
         for (Media media : mediaList) {
-            if (!addMedia(media)) {
-                return;
-            }
+            if (!addMedia(media)) return;
         }
     }
 

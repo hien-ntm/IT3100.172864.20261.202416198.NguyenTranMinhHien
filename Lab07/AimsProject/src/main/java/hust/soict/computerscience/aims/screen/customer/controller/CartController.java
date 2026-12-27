@@ -69,10 +69,8 @@ public class CartController {
         tblMedia.setPlaceholder(new Label("No items to show"));
 
         // Re-apply the filter whenever the text or the criterion changes
-        tfFilter.textProperty().addListener(
-                (observable, oldValue, newValue) -> showFilteredMedia(newValue));
-        radioBtnFilterId.selectedProperty().addListener(
-                (observable, oldValue, newValue) -> showFilteredMedia(tfFilter.getText()));
+        tfFilter.textProperty().addListener((observable, oldValue, newValue) -> showFilteredMedia(newValue));
+        radioBtnFilterId.selectedProperty().addListener((observable, oldValue, newValue) -> showFilteredMedia(tfFilter.getText()));
         tblMedia.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
 
         // The buttons only appear when a row is selected
@@ -141,8 +139,7 @@ public class CartController {
     @FXML
     void btnViewStorePressed(ActionEvent event) {
         try {
-            final String STORE_FXML_FILE_PATH =
-                    "/hust/soict/computerscience/aims/screen/customer/view/Store.fxml";
+            final String STORE_FXML_FILE_PATH = "/hust/soict/computerscience/aims/screen/customer/view/Store.fxml";
             FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(STORE_FXML_FILE_PATH));
             fxmlLoader.setController(new ViewStoreController(store, cart));
             Parent root = fxmlLoader.load();

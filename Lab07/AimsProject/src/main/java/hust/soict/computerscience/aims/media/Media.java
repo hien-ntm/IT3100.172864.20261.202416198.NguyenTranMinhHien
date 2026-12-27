@@ -43,7 +43,7 @@ public abstract class Media implements Comparable<Media> {
     public String getCategory() { return category; }
     public float getCost() { return cost; }
 
-    // Kept only for TestPassingParameter (Lab 4 §10)
+    // Kept only for TestPassingParameter (Lab 4 section 10)
     public void setTitle(String title) { checkTitle(title); this.title = title; }
 
     // Keyword match: true if the title contains ANY keyword, ignoring case
@@ -66,8 +66,7 @@ public abstract class Media implements Comparable<Media> {
         if (this == obj) return true;
         if (!(obj instanceof Media)) return false;   // false for null, and no ClassCastException
         Media other = (Media) obj;
-        return Objects.equals(title, other.title)
-                && Float.compare(cost, other.cost) == 0;
+        return Objects.equals(title, other.title) && Float.compare(cost, other.cost) == 0;
     }
 
     @Override
