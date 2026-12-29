@@ -1,0 +1,28 @@
+Section 11 - Update the Aims class
+
+Question: What happens when you do not update Aims to catch the
+exception thrown by play()?
+
+Answer: The program does not compile. PlayerException extends Exception
+(not RuntimeException), so it is a CHECKED exception. Java's
+"catch or specify" rule requires every call to a method that declares
+"throws PlayerException" to either catch it or declare it in the
+caller's own throws clause. With the original Aims code, the compiler
+reports:
+
+    error: unreported exception PlayerException; must be caught or
+    declared to be thrown
+            ((Playable) media).play();
+
+Two ways to fix it:
+  1. try-catch around the call (the solution used in this project), so
+     the program keeps running and the user sees what went wrong;
+  2. add "throws PlayerException" to the calling method. This only moves
+     the problem to its caller: if even main() declares it, an
+     exception that occurs ends the program with a stack trace.
+
+In Aims.play(Media) the exception is caught and all of its information
+is shown: getMessage(), toString() and printStackTrace() are printed to
+the console, and a dialog box (JOptionPane) shows the message.
+The Swing store manager (MediaStore) and the JavaFX screens
+(ItemController, CartController) also catch it and show an error dialog.
